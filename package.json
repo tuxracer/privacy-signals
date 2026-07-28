@@ -1,0 +1,49 @@
+{
+  "name": "privacy-signals",
+  "version": "0.1.0",
+  "description": "Detect browser privacy opt-out signals: Do Not Track and Global Privacy Control",
+  "keywords": [
+    "do-not-track",
+    "dnt",
+    "global-privacy-control",
+    "gpc",
+    "privacy",
+    "analytics",
+    "tracking",
+    "consent"
+  ],
+  "license": "MIT",
+  "author": "Derek Petersen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tuxracer/privacy-signals.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "prettier --check . && tsc --noEmit",
+    "format": "prettier --write .",
+    "prepublishOnly": "pnpm check && pnpm test && pnpm build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "packageManager": "pnpm@11.11.0",
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
